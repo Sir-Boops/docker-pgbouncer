@@ -1,13 +1,13 @@
-FROM alpine:3.20.8
+FROM alpine:3.25.0
 
-ENV PGB_VER="1.25.1"
+ENV PGB_VER="1.26.2"
 
 RUN addgroup psql && \
     adduser -H -D -u 1000 -S -G psql psql
 
 RUN apk add -U --virtual deps \
         gcc g++ make libevent-dev \
-        openssl-dev c-ares-dev pandoc-cli && \
+        openssl-dev c-ares-dev pandoc-cli python3 && \
     apk add libevent c-ares libssl3 && \
     cd ~ && \
     wget https://pgbouncer.github.io/downloads/files/$PGB_VER/pgbouncer-$PGB_VER.tar.gz && \
